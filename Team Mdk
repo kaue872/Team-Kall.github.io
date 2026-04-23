@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<title>Fórum do Kauê</title>
+
+<style>
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background-color: #0f172a;
+  color: white;
+  display: flex;
+}
+
+/* MENU LATERAL */
+.sidebar {
+  width: 220px;
+  background-color: #020617;
+  height: 100vh;
+  padding: 15px;
+}
+
+.sidebar h2 {
+  text-align: center;
+}
+
+.menu-item {
+  padding: 10px;
+  margin: 5px 0;
+  background: #1e293b;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.menu-item:hover {
+  background: #334155;
+}
+
+/* ÁREA PRINCIPAL */
+.main {
+  flex: 1;
+  padding: 20px;
+}
+
+/* HEADER */
+.header {
+  font-size: 24px;
+  margin-bottom: 20px;
+}
+
+/* POST */
+.post {
+  background: #1e293b;
+  padding: 15px;
+  border-radius: 12px;
+  margin-bottom: 15px;
+}
+
+.post h3 {
+  margin: 0;
+}
+
+.post p {
+  color: #cbd5f5;
+}
+
+/* BOTÃO */
+.button {
+  background: #3b82f6;
+  padding: 10px;
+  border-radius: 8px;
+  text-align: center;
+  cursor: pointer;
+  margin-bottom: 20px;
+}
+
+.button:hover {
+  background: #2563eb;
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- MENU LATERAL -->
+<div class="sidebar">
+  <h2>🔥 Fórum</h2>
+
+  <div class="menu-item">🏠 Início</div>
+  <div class="menu-item">🎮 Jogos</div>
+  <div class="menu-item">📱 Celulares</div>
+  <div class="menu-item">💬 Comunidade</div>
+</div>
+
+<!-- CONTEÚDO -->
+<div class="main">
+
+  <!-- NOME DO FÓRUM -->
+  <div class="header">Fórum do Kauê 🚀</div>
+
+  <!-- BOTÃO NOVO POST -->
+  <div class="button" onclick="novoPost()">+ Criar Post</div>
+
+  <!-- POSTS -->
+  <div id="posts">
+
+    <div class="post">
+      <h3>Melhor celular pra jogos 2026?</h3>
+      <p>Quero rodar tudo no ultra 🔥</p>
+    </div>
+
+    <div class="post">
+      <h3>Dicas de Free Fire</h3>
+      <p>Como subir capa mais fácil?</p>
+    </div>
+
+  </div>
+
+</div>
+
+<script>
+function novoPost() {
+  let titulo = prompt("Título do post:");
+  let texto = prompt("Conteúdo:");
+
+  if(titulo && texto){
+    let post = document.createElement("div");
+    post.className = "post";
+
+    post.innerHTML = "<h3>" + titulo + "</h3><p>" + texto + "</p>";
+
+    document.getElementById("posts").prepend(post);
+  }
+}
+</script>
+
+</body>
+</html>
